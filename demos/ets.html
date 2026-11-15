@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#083b42"><meta name="description" content="무상할당과 협력사 전환기금의 선택을 비교하는 배출권거래제 시뮬레이터"><title>배출권거래제 시뮬레이터 | 2030 ETS LAB</title><style>
+:root{--ink:#10262b;--deep:#083b42;--teal:#147a73;--orange:#e57738;--mint:#d7f0df;--lime:#d9ef59;--paper:#f6f7f2;--line:#d8dfd8;--muted:#657579;--red:#bd3f40}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.025em}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #287ba5;outline-offset:4px}button{touch-action:manipulation}.shell{max-width:1360px;margin:auto;padding:26px 24px 40px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}.eyebrow{font-size:14px;letter-spacing:.13em;color:var(--teal);font-weight:800;margin:0 0 7px}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-.045em;line-height:1.25;margin:0}.header-actions{display:flex;gap:8px;flex-wrap:wrap}.header-actions button{border:1px solid var(--line);border-radius:10px;background:white;padding:11px 15px;color:var(--deep);font-size:14px;font-weight:750}.header-actions #openBrief{background:var(--deep);color:white;border-color:var(--deep)}.grid{display:grid;grid-template-columns:minmax(330px,.86fr) minmax(480px,1.3fr);gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}.controls{padding:22px}.section-label{font-size:14px;color:var(--muted);font-weight:750;margin:0 0 10px}.path-options{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:23px}.path{text-align:left;background:white;border:1px solid var(--line);border-radius:10px;padding:11px 10px;color:var(--ink)}.path.active{border-color:var(--teal);background:#e9f5ef;box-shadow:inset 0 0 0 1px var(--teal)}.path strong{font-size:14px;display:block}.path .meta{font-size:13px;color:var(--muted);margin-top:5px}.policy-control{background:#f0f7f3;border:1px solid #d9e8df;padding:17px 18px;border-radius:12px;margin:12px 0}.policy-control.fund{background:#fff7ed;border-color:#f0e1cf}.range-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px}.range-row label{font-size:14px;font-weight:650}.range-row output{font-variant-numeric:tabular-nums;font-weight:800;color:var(--deep);font-size:14px}.range-row input{grid-column:1/-1;width:100%;margin:5px 0;accent-color:var(--teal);cursor:pointer}.policy-control label{font-size:17px;line-height:1.45}.policy-control output{font-size:32px;letter-spacing:-.04em}.policy-control input{appearance:none;background:#d1e1d6;height:9px;border-radius:9px;margin:15px 0 6px}.policy-control input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--teal);border:3px solid white;box-shadow:0 1px 5px #0003}.policy-control input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--teal);border:3px solid white}.fund input{background:#efdeca}.fund input::-webkit-slider-thumb{background:var(--orange)}.fund input::-moz-range-thumb{background:var(--orange)}.range-limits{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:5px}.control-hint{font-size:13px;color:var(--muted);margin:5px 0 0}.conditions{margin-top:23px}.conditions h2{font-size:14px;margin:0 0 12px;color:var(--muted)}.parameter-group{border-top:1px solid var(--line);padding:13px 0 2px;margin-top:12px}.parameter-title{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:750;margin-bottom:12px}.unit{font-size:12px;font-weight:500;color:var(--muted)}.budget-layout{display:grid;grid-template-columns:90px 1fr;gap:18px;align-items:center}.budget-pie{width:86px;height:86px;border-radius:50%;display:grid;place-items:center}.pie-inner{width:64px;height:64px;background:white;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center}.pie-inner b{font-size:20px;line-height:1.2}.pie-inner span{font-size:12px;color:var(--muted)}.compact .range-row+.range-row{margin-top:9px}.compact input{height:13px;margin:0}.sme input{accent-color:var(--orange)}.actor-label:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:6px}.sme .actor-label:before{background:var(--orange)}.cost-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cost-track{height:5px;background:#edf0ec;border-radius:4px;margin:7px 0 6px}.cost-track i{display:block;height:5px;background:var(--teal);border-radius:4px}.sme .cost-track i{background:var(--orange)}.toggle{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.toggle-copy{font-size:14px}.switch{height:29px;width:51px;border-radius:20px;border:0;background:#c7d2d0;padding:3px;flex:none}.switch i{display:block;width:23px;height:23px;border-radius:50%;background:white;transition:transform .2s}.switch.on{background:var(--teal)}.switch.on i{transform:translateX(22px)}.scenario-strip{display:grid;grid-template-columns:1.05fr 1fr 1fr;background:var(--deep);color:white;padding:20px;gap:16px}.scenario-strip .k{font-size:13px;color:#a8d4cd}.scenario-strip .v{font-size:18px;font-weight:800;margin-top:6px;line-height:1.4}.scenario-strip .small{font-size:12px;color:#cfdfdc;margin-top:5px}.results{padding:20px}.result-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.result-head h2{font-size:18px;margin:0}.decision{font-size:12px;background:var(--mint);color:#075149;border-radius:20px;padding:6px 10px;font-weight:750}.chart-box{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:15px 12px 8px;background:#fbfcfa}.chart-head h3{font-size:15px;margin:0 0 9px}.chart-legend{display:flex;gap:15px;font-size:13px;color:var(--muted);flex-wrap:wrap}.chart-legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-right:5px}.chart-legend .sme:before{background:var(--orange)}.chart-legend .dot:before{background:var(--ink);outline:1px solid var(--ink);border:2px solid white}.chart-wrap{margin-top:15px}.chart-wrap svg{width:100%;display:block}.axis-text{font-size:13px;fill:#657579;font-family:system-ui,sans-serif}.axis-title{font-size:13px;font-weight:750;fill:#3f575b;font-family:system-ui,sans-serif}.risk-label{font-size:12px;font-weight:700;fill:var(--red);font-family:system-ui,sans-serif}.outcomes{margin-top:14px}.capacity-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.capacity-card{border-left:3px solid var(--teal);padding:12px 14px;background:#f0f7f3;border-radius:5px 10px 10px 5px}.capacity-card.sme{border-color:var(--orange);background:#fff7ed}.bar-title{display:flex;flex-direction:column;gap:7px;font-size:14px}.bar-title b{font-size:27px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.negative{color:var(--red)}.bar{height:5px;background:#e3e9e2;border-radius:5px;overflow:hidden;margin-top:11px}.bar i{display:block;height:100%;background:var(--teal)}.bar i.orange{background:var(--orange)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.metric{border:1px solid var(--line);border-radius:10px;padding:13px 12px}.metric .label{font-size:13px;color:var(--muted)}.metric .num{font-size:25px;font-weight:800;margin-top:6px}.metric .note{font-size:12px;color:var(--muted);margin-top:4px}.risk-summary{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.risk{font-size:14px;line-height:1.6}.risk b{color:#9b4a19;margin-right:6px}.risk.high b{color:var(--red)}.global-line{font-size:13px;color:var(--muted);margin:9px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}dialog{border:0;border-radius:18px;width:min(860px,calc(100% - 32px));max-height:88vh;padding:30px 34px;color:var(--ink);background:#fff;box-shadow:0 25px 100px #0004}dialog::backdrop{background:#082c32aa}.method-head{display:flex;justify-content:space-between;align-items:start;gap:15px}.method-head h2{font-size:28px;margin:0}.method-head p{font-size:13px;color:var(--teal);font-weight:800;letter-spacing:.12em;margin:0 0 5px}.brief-close{background:#f0f4ef;border:0;border-radius:8px;font-size:25px;min-width:40px;height:40px;color:var(--deep)}.method-intro{font-size:15px;line-height:1.6;color:var(--muted);margin:15px 0 20px}.method-section{border-top:1px solid var(--line);padding:17px 0 0;margin-top:17px;font-size:14px;line-height:1.7}.method-section h3{font-size:16px;margin:0 0 8px}.method-section p{margin:8px 0}.constants{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}.formula{background:#f0f7f3;padding:11px 14px;border-radius:8px;line-height:1.9;overflow-wrap:anywhere}.method-section li{margin:7px 0}.method-section ul{padding-left:20px;margin-bottom:0}
+@media(min-width:1100px){.chart-wrap{margin-top:23px;margin-bottom:13px}}
+@media(max-width:1050px){.grid{grid-template-columns:minmax(300px,.9fr) minmax(380px,1.1fr)}.controls,.results{padding:17px}.policy-control{padding:15px 12px}.policy-control label{font-size:15px}.scenario-strip{grid-template-columns:1fr 1fr}.scenario-strip>div:first-child{grid-column:1/-1}.cost-layout{gap:12px}}
+@media(max-width:800px){.shell{padding:20px 16px 32px}header{flex-wrap:wrap;gap:16px}.grid{grid-template-columns:1fr}.scenario-strip{grid-template-columns:1fr 1fr 1fr}.scenario-strip>div:first-child{grid-column:auto}.header-actions{width:100%}.header-actions button{flex:1}.controls,.results{padding:20px}.policy-control label{font-size:17px}.chart-wrap svg{min-height:180px}.constants{grid-template-columns:1fr}dialog{padding:24px 20px}}
+@media(max-width:420px){.scenario-strip{grid-template-columns:1fr 1fr}.scenario-strip>div:first-child{grid-column:1/-1}.policy-control label{font-size:15px}.policy-control output{font-size:28px}.budget-layout{grid-template-columns:76px 1fr;gap:14px}.budget-pie{width:76px;height:76px}.pie-inner{width:56px;height:56px}.cards{gap:6px}.metric{padding:12px 8px}.metric .label{font-size:12px}.bar-title b{font-size:25px}.path strong{font-size:13px}.path{padding:10px 8px}}
+body{transition:background-color .25s ease;--state-ink:#126048;--state-bg:#e5f4ea;--state-border:#bad9c3}body[data-funding="ready"]{background:#edf5ef}body[data-funding="tight"]{background:#fff2dc;--state-ink:#865107;--state-bg:#fff0ce;--state-border:#e9c77f}body[data-funding="deficit"]{background:#fbe4e3;--state-ink:#a82e33;--state-bg:#ffeded;--state-border:#e8b3b3}.decision{background:var(--state-bg);color:var(--state-ink)}.risk-summary{border:0;padding:0;margin-top:20px}.risk-banner{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--state-border);background:var(--state-bg);border-radius:12px}.risk-icon{display:grid;place-items:center;background:var(--state-ink);color:white;font-size:24px;font-weight:850;width:40px;height:40px;border-radius:50%;flex:none}.risk b{display:block;font-size:19px;line-height:1.4;color:var(--state-ink);margin:0 0 5px}.risk span{font-size:14px;color:var(--ink)}.global-line{margin-left:2px}@media(prefers-reduced-motion:reduce){body{transition:none}}
+
+.current-point{cursor:pointer;stroke-width:3}.current-point:focus{outline:none;stroke:#10262b;stroke-width:4}.point-hit{fill:transparent;stroke:none;pointer-events:all}.budget-tooltip{position:fixed;z-index:30;width:340px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;background:#fff;border:1px solid #cad8d0;border-radius:16px;box-shadow:0 15px 55px #10262b30;padding:18px;letter-spacing:-.025em}.budget-tooltip[hidden]{display:none}.tip-heading{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.tip-heading strong{font-size:18px}.tip-heading span{font-size:13px;color:var(--muted)}.tip-budget{font-size:14px;margin:7px 0 14px;color:var(--muted)}.tip-budget b{color:var(--ink)}.tip-pie{width:128px;height:128px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center}.tip-center{background:white;border-radius:50%;width:91px;height:91px;display:flex;align-items:center;justify-content:center;flex-direction:column}.tip-center span{font-size:12px;color:var(--muted)}.tip-center b{font-size:21px;margin-top:3px}.tip-legend{display:grid;gap:9px;font-size:14px}.tip-row{display:flex;justify-content:space-between;gap:8px;align-items:center}.tip-label{display:flex;align-items:center;gap:7px}.tip-key{width:10px;height:10px;border-radius:3px;flex:none}.tip-row b{font-variant-numeric:tabular-nums;white-space:nowrap}.tip-note{font-size:12px;line-height:1.6;color:var(--muted);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}.tip-deficit{background:#ffeded;color:#a82e33;padding:9px 11px;font-size:14px;font-weight:750;border-radius:8px;margin-top:13px}.tip-equation{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+.trade-line{margin:11px 2px 0;color:var(--muted);font-size:13px;line-height:1.5}.tip-budget{line-height:1.55}.tip-budget b,.scenario-strip .v{font-variant-numeric:tabular-nums}
+.allowances{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fbfcfa}.allowance-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.allowance-head h3{font-size:15px;margin:0}.allowance-head span{font-size:12px;color:var(--muted)}.allowance-legend{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:11px;font-size:12px;color:var(--ink)}.allowance-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.cover-key{background:#365b92}.short-key{background:#c64c48}.surplus-key{background:#21816a}.allowance-svg{display:block;width:100%;margin-top:14px}.trade-cards{margin-top:10px}.trade-cards .metric{background:#f5f8f6}.trade-cards .num{font-size:24px}.trade-direction{font-size:13px;font-weight:750;line-height:1.5;margin:6px 0 8px;white-space:nowrap}.trade-cards .direction-label{font-size:11px;color:var(--muted)}@media(max-width:420px){.trade-cards .num{font-size:22px}.trade-direction{font-size:11px}.allowances{padding:12px}.allowance-legend{font-size:11px;gap:7px 10px}}
+.trade-flow{font-size:11px;line-height:1.45;margin-top:9px;display:flex;flex-direction:column;gap:2px}.trade-flow span{color:var(--muted)}.trade-flow b{font-size:12px;white-space:nowrap;font-weight:700}.trade-cards .metric:last-child{background:#fff7ed;border-color:#eadcc9}@media(max-width:420px){.trade-flow b{font-size:10px}.trade-cards .label{font-size:11px}}
+.method-intro strong{color:var(--ink)}.method-section h3{font-size:18px;line-height:1.5}.method-section{padding-top:20px;margin-top:22px}.method-section .formula{margin:12px 0;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.9}.method-section ul{margin:8px 0;padding-left:20px}.method-section li{margin:7px 0}.method-table-wrap{overflow-x:auto;margin:14px 0}.method-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}.method-table th,.method-table td{padding:9px 10px;border-bottom:1px solid var(--line)}.method-table thead{background:#f0f7f3}.method-table tbody th{font-weight:500}.method-table td{font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:420px){.method-table th,.method-table td{padding:8px 6px}.method-section .formula{font-size:12px}}
+</style></head>
+<body><main class="shell">
+<header><div><p class="eyebrow">2030 ETS LAB</p><h1>배출권거래제 시뮬레이터</h1></div><div class="header-actions"><button id="reset" type="button">초기화</button><button id="openBrief" type="button">모형 설계 방식</button></div><span id="resetStatus" class="sr-only" role="status"></span></header>
+<div class="grid"><section class="panel controls" aria-label="정책 선택">
+<div class="section-label">2030 총량 경로</div><div class="path-options" id="paths"><button class="path active" data-path="A"><strong>A · 현행</strong><div class="meta">70백만 톤 · 30% 감축</div></button><button class="path" data-path="B"><strong>B · 강경</strong><div class="meta">50백만 톤 · 50% 감축</div></button></div>
+<div class="policy-control"><div class="range-row"><label for="free">산업부문 무상할당률</label><output id="freeOut" for="free">100%</output><input id="free" type="range" min="0" max="100" step="1" value="100"></div><div class="range-limits"><span>0% · 전량 경매</span><span>100% · 전량 무상</span></div></div>
+<div class="policy-control fund"><div class="range-row"><label for="fund">협력사 전환기금 비율</label><output id="fundOut" for="fund">100%</output><input id="fund" type="range" min="0" max="100" step="1" value="100" aria-describedby="fundHint"></div><div class="range-limits"><span>0%</span><span>경매수입의 100%</span></div><p class="control-hint" id="fundHint">경매수입 중 협력사 전환투자에 배분하는 비율</p></div>
+<section class="conditions" aria-labelledby="conditionsTitle"><h2 id="conditionsTitle">전환 여건</h2>
+<div class="parameter-group"><div class="parameter-title"><span>연간 전환투자예산</span><span class="unit">조 원/년</span></div><div class="budget-layout"><div class="budget-pie" id="budgetPie" role="img" aria-label="연간 투자예산 구성"><div class="pie-inner"><b id="budgetTotal">3.0</b><span>조 원</span></div></div><div class="compact"><div class="range-row"><label class="actor-label" for="mBudget">대기업</label><output id="mBudgetOut" for="mBudget">₩2.5조</output><input id="mBudget" type="range" min="1" max="8" step="0.1" value="2.5"></div><div class="range-row sme"><label class="actor-label" for="sBudget">협력사</label><output id="sBudgetOut" for="sBudget">₩0.5조</output><input id="sBudget" type="range" min="0.2" max="3" step="0.1" value="0.5"></div></div></div></div>
+<p class="control-hint" id="budgetHint"></p>
+<div class="parameter-group"><div class="parameter-title"><span>감축설비 투자단가 계수 κ</span><span class="unit">조 원/백만 tCO₂e</span></div><div class="cost-layout compact"><div><div class="range-row"><label class="actor-label" for="mCost">대기업</label><output id="mCostOut" for="mCost">0.60</output><input id="mCost" type="range" autocomplete="off" min="0.10" max="1.00" step="0.05" value="0.60" aria-label="대기업 감축률 기준 투자단가 계수, 조 원/백만 tCO₂e"></div><div class="cost-track" aria-hidden="true"><i id="mCostBar"></i></div></div><div class="sme"><div class="range-row"><label class="actor-label" for="sCost">협력사</label><output id="sCostOut" for="sCost">0.40</output><input id="sCost" type="range" autocomplete="off" min="0.10" max="1.00" step="0.05" value="0.40" aria-label="협력사 감축률 기준 투자단가 계수, 조 원/백만 tCO₂e"></div><div class="cost-track" aria-hidden="true"><i id="sCostBar"></i></div></div></div><p class="control-hint">기본값: 대기업 0.60 · 협력사 0.40<br>공통 범위 0.10~1.00 · 동일 감축률의 비용 비교</p></div></section>
+<div class="toggle"><div class="toggle-copy"><b>해외로 이전</b></div><button class="switch" id="relocate" aria-pressed="false" aria-label="해외로 이전"><i></i></button></div>
+</section>
+<section class="panel stage" aria-label="시뮬레이션 결과"><div class="scenario-strip"><div><div class="k">선택한 정책</div><div class="v" id="choice"></div><div class="small" id="capline"></div></div><div><div class="k">2030 가상 탄소가격</div><div class="v" id="priceTop"></div><div class="small">tCO₂e당 · 고정 가정</div></div><div><div class="k">정부 경매수입</div><div class="v" id="revenueTop"></div><div class="small" id="supportTop"></div></div></div>
+<div class="results"><div class="result-head"><h2>2030 결과</h2><div class="decision" id="status"></div></div>
+<div class="chart-box"><div class="chart-head"><h3 id="chartTitle">무상할당률–전환투자여력</h3><div class="chart-legend"><span>대기업</span><span class="sme">협력사</span><span class="dot">현재 선택 · 점에 올려 예산 보기</span></div></div><div class="chart-wrap"><svg id="capacityChart" viewBox="0 0 700 300" role="img" aria-label="무상할당률에 따른 대기업과 협력사의 전환투자 여력"></svg></div></div>
+<div class="outcomes"><div class="capacity-pair"><div class="capacity-card"><div class="bar-title"><span>대기업 전환투자 여력</span><b id="mCapacity"></b></div><div class="bar"><i id="mBar"></i></div></div><div class="capacity-card sme"><div class="bar-title"><span>협력사 전환투자 여력</span><b id="sCapacity"></b></div><div class="bar"><i id="sBar" class="orange"></i></div></div></div></div>
+<section class="allowances" aria-labelledby="allowanceTitle"><div class="allowance-head"><h3 id="allowanceTitle">배출권 시장 요약</h3><span>백만 tCO₂e</span></div><div class="allowance-legend"><span><i class="cover-key"></i>무상할당 사용</span><span><i class="short-key"></i>부족 · 구매</span><span><i class="surplus-key"></i>잉여</span></div><div id="allowanceBars"></div></section>
+<div class="cards"><div class="metric"><div class="label">대기업 감축량</div><div class="num" id="mAbate"></div><div class="note">백만 tCO₂e</div></div><div class="metric"><div class="label">협력사 감축량</div><div class="num" id="sAbate"></div><div class="note">백만 tCO₂e</div></div><div class="metric"><div class="label">총량 감축률</div><div class="num" id="reduction"></div><div class="note">2025 대비</div></div></div>
+<div class="cards trade-cards" aria-label="거래와 전환기금"><div class="metric"><div class="label">배출권 거래량</div><div class="num" id="tradeVolume"></div><div class="note">백만 tCO₂e</div><div class="trade-flow"><span>배출권</span><b id="allowanceDirection"></b></div></div><div class="metric"><div class="label">배출권 거래대금</div><div class="num" id="tradeMoney"></div><div class="note">조 원</div><div class="trade-flow"><span>대금</span><b id="moneyDirection"></b></div></div><div class="metric"><div class="label">협력사 전환기금</div><div class="num" id="grantAmount"></div><div class="note">조 원<br>경매수입 → 협력사</div></div></div>
+<div class="risk-summary" role="status"><div class="risk-banner"><div id="riskIcon" class="risk-icon" aria-hidden="true"></div><div class="risk" id="risk"><b></b><span id="riskText"></span></div></div><p class="global-line" id="globalText"></p></div></div></section></div></main>
+<dialog id="brief" aria-labelledby="methodTitle"><div class="method-head"><div><p>METHOD</p><h2 id="methodTitle">모형 설계 방식</h2></div><button id="closeBrief" class="brief-close" aria-label="모형 설계 방식 닫기">×</button></div>
+<p class="method-intro">2030년 한 시점에서 <strong>총량 → 감축 배분 → 배출권 거래 → 남은 투자예산</strong>을 계산하는 수업용 모형입니다.</p>
+<section class="method-section"><h3>1. 기본 설정</h3>
+<ul><li><strong>단위:</strong> 배출량은 백만 tCO₂e, 금액은 조 원.</li><li><strong>총량 Q:</strong> A 70 (30% 감축), B 50 (50% 감축). 2025 기준·2030 감축 전 배출량은 모두 100.</li><li><strong>탄소가격:</strong> 5만 원/톤 고정 → 백만 톤당 0.05조 원.</li></ul>
+<div class="method-table-wrap"><table class="method-table"><thead><tr><th scope="col">항목</th><th scope="col">대기업 M</th><th scope="col">협력사 S</th></tr></thead><tbody><tr><th scope="row">감축 전 배출량 E₀</th><td>70</td><td>30</td></tr><tr><th scope="row">무상배분 비중 s</th><td>70%</td><td>30%</td></tr><tr><th scope="row">A 기본 연간 예산 B</th><td>2.5조</td><td>0.5조</td></tr><tr><th scope="row">B 기본 연간 예산 B</th><td>5.0조</td><td>1.5조</td></tr><tr><th scope="row">감축률 기준 계수 κ</th><td>0.60</td><td>0.40</td></tr></tbody></table></div>
+<p><strong>선택 변수:</strong> 무상할당률 f·기금 비율 r은 각각 0~100%, 기본값은 모두 100%. 예산·계수도 조정할 수 있습니다. 두 주체의 계수 범위는 동일하게 0.10~1.00(간격 0.05)이며 A·B에 공통 적용합니다. 경로별 예산 조정값은 유지되며 초기화 시 기본값으로 복원됩니다.</p>
+</section>
+<section class="method-section"><h3>2. 감축량과 설비투자비</h3>
+<p>감축 전 배출량 E₀로 기업 규모를 보정합니다. 같은 감축률 a/E₀에서 κ가 높을수록 한계감축비용이 높습니다. 총비용이 최소가 되도록 배분하며, 내부해에서는 두 주체의 한계감축비용이 같아집니다.</p>
+<div class="formula">필요 감축량 R = 100 − Q<br>배분 가중치 wᴹ = 70 / κᴹ, wˢ = 30 / κˢ<br>감축량 aᴹ = max(R − 30, min(70, R × wᴹ / (wᴹ + wˢ)))<br>감축량 aˢ = R − aᴹ<br>설비투자비 Iᵢ = κᵢ × aᵢ² / (2 × E₀ᵢ)<br>한계감축비용 MACᵢ = κᵢ × (aᵢ / E₀ᵢ)</div>
+<ul><li>각 주체의 감축량은 감축 전 배출량을 넘지 않습니다. 한쪽이 한도에 도달하면 나머지 감축을 상대 주체가 담당합니다.</li><li>κ 단위: <strong>조 원/백만 tCO₂e</strong>. 대기업 0.60 &gt; 협력사 0.40은 동일한 감축률에서 대기업의 한계감축비용이 더 높다는 가정입니다. 실제 톤당 구매가격이나 정액 설비단가를 뜻하지 않습니다.</li><li>기본 감축량: <strong>A 대기업 18.26·협력사 11.74</strong>, <strong>B 대기업 30.43·협력사 19.57</strong>백만 톤. B의 협력사 국내 잔여 배출량은 10.43백만 톤입니다.</li></ul>
+</section>
+<section class="method-section"><h3>3. 거래·기금·전환투자 여력</h3>
+<p>i는 해당 주체, j는 상대 주체입니다. 아래 E는 <strong>국내 잔여 배출량</strong>입니다.</p>
+<div class="formula">잔여 배출 Eᵢ = E₀ᵢ − aᵢ<br>무상할당 Fᵢ = Q × sᵢ × f<br>부족분 Dᵢ = max(0, Eᵢ − Fᵢ)<br>잉여분 Uᵢ = max(0, Fᵢ − Eᵢ)</div>
+<div class="formula">실제 기업 간 거래량 H = min(Dᴹ + Dˢ, Uᴹ + Uˢ)<br>구매비 Cᵢ = 0.05 × Dᵢ<br>판매수익 Yᵢ = 0.05 × min(Uᵢ, Dⱼ)<br>경매수입 T = 0.05 × (Dᴹ + Dˢ − H)<br>협력사 전환기금 G = r × T</div>
+<div class="formula">대기업 여력 Vᴹ = Bᴹ − Iᴹ − Cᴹ + Yᴹ<br>협력사 여력 Vˢ = Bˢ − max(0, Iˢ − G) − Cˢ + Yˢ</div>
+<ul><li><strong>거래 순서:</strong> 기업 간 거래 후 남은 부족분을 정부 경매에서 구매합니다. 구매비에는 두 거래가 모두 포함됩니다.</li><li><strong>지원 한도:</strong> 기금은 협력사 설비투자비까지만 사용합니다. 초과 기금과 미판매 잉여분의 수익은 계산하지 않습니다.</li><li><strong>여력 0 미만:</strong> 추가 자금이 필요하다는 뜻입니다. 예산 부족이 계산상 감축량을 자동으로 줄이지는 않습니다.</li></ul>
+</section>
+<section class="method-section"><h3>4. 그래프와 상황판 읽기</h3>
+<ul><li><strong>막대 높이:</strong> 감축 전 배출량 70:30. 파랑은 무상할당 사용, 빨강은 부족분, 초록은 잉여분입니다.</li><li><strong>왼쪽 괄호:</strong> 초기 무상할당량 = 파랑 + 초록.</li><li><strong>오른쪽 괄호:</strong> 국내 배출량 = 파랑 + 빨강. 실제 감축량은 초록 + 빈 구간이며, 해외 이전을 켜면 이전량을 따로 구분합니다.</li><li><strong>검은 테두리의 빈 구간:</strong> E₀ − max(E, F). 막대 전체 높이를 맞추는 구간으로, 별도의 감축계획이 아닙니다.</li><li><strong>거래 카드:</strong> 기업 간 실제 거래량·대금만 표시합니다. 배출권은 판매자 → 구매자, 대금은 반대로 이동합니다.</li><li><strong>전환기금 카드:</strong> 경매수입에서 배정한 G를 표시합니다. 실제 사용액은 설비투자비 한도 내입니다.</li></ul>
+<p><strong>상태 색:</strong> 한 주체라도 여력이 음수이면 빨강, 둘 다 음수가 아니지만 예산의 20% 미만이 남는 주체가 있으면 주황, 둘 다 20% 이상이면 초록입니다.</p>
+</section>
+<section class="method-section"><h3>5. 해외 이전과 해석 범위</h3>
+<ul><li><strong>해외 이전 ON:</strong> 대기업 잔여 배출의 20%를 해외로 옮기고, 국내 설비투자비도 20% 줄입니다. 글로벌 추가 배출 = 이전량 × 25%.</li><li>감축량·무상할당량·가격은 유지하고 국내 거래량과 경매수입을 다시 계산합니다. 생산량에 따른 할당 조정은 반영하지 않습니다.</li><li><strong>가상 시나리오:</strong> 배출규모·예산·계수·가격은 한국 실측치나 전망이 아닙니다. A는 현행 경로를 단순화한 값, B는 토론용 강경 시나리오입니다.</li><li><strong>비교 범위:</strong> A·B는 기본 예산도 다릅니다. 총량 효과만 비교하려면 예산을 같게 맞추세요. 같은 총량·계수에서는 무상할당과 기금이 감축량보다 현금 부담을 바꿉니다.</li><li><strong>모형의 한계:</strong> 가격은 시장균형에서 도출하지 않습니다. ‘실제 감축량’은 모형상 배분값이며 관측 실적이 아닙니다. 상태 색은 자금 여유 표시이며 부도 확률이 아닙니다.</li></ul>
+</section>
+</dialog><div id="budgetTooltip" class="budget-tooltip" role="tooltip" hidden></div><script>
+    const pathData={A:{name:"현행",cap:70,mBudget:2.5,sBudget:.5},B:{name:"강경",cap:50,mBudget:5,sBudget:1.5}};
+    const budgetByPath=Object.fromEntries(Object.entries(pathData).map(([key,d])=>[key,{mBudget:d.mBudget,sBudget:d.sBudget}]));
+    const base={total:100,largeShare:.7,smeShare:.3};
+    let selected="A", relocate=false;
+    const defaults={free:100,fund:100,mBudget:2.5,sBudget:.5,mCost:.60,sCost:.40};
+    const won=v=>"₩"+v.toFixed(2)+"조";
+    const allowanceRates=Array.from({length:101},(_,i)=>i);
+    function inputs(){
+      return {mBudget:+document.querySelector("#mBudget").value,sBudget:+document.querySelector("#sBudget").value,mCost:+document.querySelector("#mCost").value,sCost:+document.querySelector("#sCost").value};
+    }
+    const investmentCost=(coefficient,abatement,baseline)=>coefficient*abatement*abatement/(2*baseline);
+    function model(d, free, fundRate=+document.querySelector("#fund").value/100, relocateOn=relocate){
+      const {mBudget,sBudget,mCost,sCost}=inputs();
+      const reduction=base.total-d.cap;
+      // Cost minimisation with emission-scale normalisation: MAC_i = kappa_i * a_i / E0_i.
+      const mBaseline=base.total*base.largeShare,sBaseline=base.total*base.smeShare;
+      const mWeight=mBaseline/mCost,sWeight=sBaseline/sCost;
+      const mAbate=Math.max(reduction-sBaseline,Math.min(mBaseline,reduction*mWeight/(mWeight+sWeight)));
+      const sAbate=reduction-mAbate;
+      const lambda=Math.max(mCost*mAbate/mBaseline,sCost*sAbate/sBaseline);
+      const price=50000; // 원/tCO₂e, exogenous 2030 classroom scenario
+      const mEm=base.total*base.largeShare-mAbate, sEm=base.total*base.smeShare-sAbate;
+      const mFree=d.cap*base.largeShare*free, sFree=d.cap*base.smeShare*free;
+      const moved=relocateOn?mEm*.20:0, mDomesticEm=mEm-moved;
+      const mShort=Math.max(0,mDomesticEm-mFree), sShort=Math.max(0,sEm-sFree);
+      const mSurplus=Math.max(0,mFree-mDomesticEm), sSurplus=Math.max(0,sFree-sEm);
+      const traded=Math.min(mShort+sShort,mSurplus+sSurplus);
+      const mSold=Math.min(mSurplus,sShort), sSold=Math.min(sSurplus,mShort);
+      const mCash=mShort*price/1e6, sCash=sShort*price/1e6;
+      const mSale=mSold*price/1e6, sSale=sSold*price/1e6;
+      // Government auctions only the allowances the firms still need after trading.
+      const auctioned=mShort+sShort-traded;
+      const revenue=auctioned*price/1e6, grant=revenue*fundRate;
+      const mGrossCapex=investmentCost(mCost,mAbate,mBaseline),sGrossCapex=investmentCost(sCost,sAbate,sBaseline);
+      let mCapex=mGrossCapex, sCapex=Math.max(0,sGrossCapex-grant);
+      if(relocateOn)mCapex*=.80;
+      const mRemain=mBudget-mCash-mCapex+mSale, sRemain=sBudget-sCash-sCapex+sSale;
+      const pressure=(mCash+mCapex-mSale)/(mBudget||.1);
+      const risk=mRemain<0||sRemain<0?"deficit":mRemain/mBudget<.20||sRemain/sBudget<.20?"tight":"ready";
+      return {reduction,price,mAbate,sAbate,mEm,sEm,mDomesticEm,mFree,sFree,mShort,sShort,mSurplus,sSurplus,mSold,sSold,traded,auctioned,mCash,sCash,mSale,sSale,revenue,grant,mGrossCapex,sGrossCapex,mCapex,sCapex,mRemain,sRemain,pressure,risk,moved,global:moved*.25,mBudget,sBudget,mCost,sCost,lambda};
+    }
+    let tooltipTimer;
+    function hideBudgetTooltip(){clearTimeout(tooltipTimer);document.querySelector("#budgetTooltip").hidden=true;}
+    function queueHideTooltip(){clearTimeout(tooltipTimer);tooltipTimer=setTimeout(hideBudgetTooltip,180);}
+    function budgetBreakdown(m,actor){
+      const sme=actor==="S",budget=sme?m.sBudget:m.mBudget;
+      const sale=sme?m.sSale:m.mSale, available=budget+sale;
+      const investment=sme?m.sCapex:m.mCapex,purchase=sme?m.sCash:m.mCash;
+      const remaining=sme?m.sRemain:m.mRemain;
+      const deficit=Math.max(0,-remaining),saved=Math.max(0,remaining);
+      const total=investment+purchase+saved;
+      const gross=sme?m.sGrossCapex:investment;
+      return {sme,budget,sale,available,investment,purchase,remaining,deficit,saved,total,gross,usedGrant:sme?Math.min(gross,m.grant):0};
+    }
+    function showBudgetTooltip(point,m,free){
+      clearTimeout(tooltipTimer);
+      const b=budgetBreakdown(m,point.dataset.actor),tip=document.querySelector("#budgetTooltip");
+      const money=v=>v.toFixed(2)+"조 원";
+      const investmentEnd=b.investment/b.total*100,purchaseEnd=(b.investment+b.purchase)/b.total*100;
+      const investmentLabel=b.sme?"지원 후 설비투자비":"설비투자비";
+      const row=(label,value,color)=>`<div class="tip-row"><span class="tip-label"><i class="tip-key" style="background:${color}"></i>${label}</span><b>${money(value)}</b></div>`;
+      tip.innerHTML=`<div class="tip-heading"><strong>${b.sme?"협력사":"대기업"} 예산 구성</strong><span>무상 ${Math.round(free*100)}%</span></div><p class="tip-budget">기존 예산 <b>${money(b.budget)}</b> + 배출권 판매수익 <b>${money(b.sale)}</b><br>총 가용 예산 <b>${money(b.available)}</b></p><div class="tip-pie" role="img" aria-label="${investmentLabel} ${money(b.investment)}, 배출권 구매비 ${money(b.purchase)}, 남은 예산 ${money(b.saved)}${b.deficit>0?", 추가 필요 자금 "+money(b.deficit):""}" style="background:conic-gradient(#365b92 0 ${investmentEnd}%,#dc9650 ${investmentEnd}% ${purchaseEnd}%,#147a73 ${purchaseEnd}% 100%)"><div class="tip-center"><span>${b.deficit>0?"총 필요자금":"가용 예산"}</span><b>${money(b.total)}</b></div></div><div class="tip-legend">${row(investmentLabel,b.investment,"#365b92")}${row("배출권 구매비",b.purchase,"#dc9650")}${row("남은 예산",b.saved,"#147a73")}</div>${b.deficit>0?`<div class="tip-deficit">추가 필요 자금 ${money(b.deficit)}</div><p class="tip-equation">총 필요자금 = 기존 예산 + 판매수익 + 부족액</p>`:`<p class="tip-equation">기존 예산 + 판매수익 = 설비 자기부담 + 구매비 + 남은 예산</p>`}${b.sme?`<p class="tip-note">설비투자비 ${money(b.gross)} − 실제 지원 ${money(b.usedGrant)} = 자기부담 ${money(b.investment)}<br>배정 기금 ${money(m.grant)} 중 설비투자비까지만 적용</p>`:""}`;
+      tip.hidden=false;
+      const rect=point.getBoundingClientRect(),width=tip.offsetWidth,height=tip.offsetHeight;
+      const left=Math.max(12,Math.min(window.innerWidth-width-12,rect.left+rect.width/2-width/2));
+      let top=rect.bottom+12;if(top+height>window.innerHeight-12)top=rect.top-height-12;
+      tip.style.left=left+"px";tip.style.top=Math.max(12,Math.min(window.innerHeight-height-12,top))+"px";
+    }
+    function drawChart(d, currentFree, current){
+      const values=allowanceRates.map(rate=>({rate, ...model(d,rate/100)}));
+      const ys=values.flatMap(v=>[v.mRemain,v.sRemain]);
+      const yMin=Math.min(-1,Math.floor(Math.min(...ys)-.3)), yMax=Math.max(2,Math.ceil(Math.max(...ys)+.3));
+      const svg=document.querySelector("#capacityChart"), x0=64,x1=662,y0=22,y1=244;
+      const x=rate=>x0+rate/100*(x1-x0), y=value=>y1-(value-yMin)/(yMax-yMin)*(y1-y0);
+      const ticks=[];const tickStep=Math.max(1,Math.ceil((yMax-yMin)/6));for(let t=Math.ceil(yMin/tickStep)*tickStep;t<=yMax;t+=tickStep)ticks.push(t);if(!ticks.includes(0))ticks.push(0);
+      const grid=ticks.map(t=>`<line x1="${x0}" y1="${y(t)}" x2="${x1}" y2="${y(t)}" stroke="${t===0?"#bd3f40":"#dce4df"}" stroke-width="${t===0?1.5:1}" ${t===0?'stroke-dasharray="5 5"':""}/><text class="axis-text" x="${x0-10}" y="${y(t)+4}" text-anchor="end">${t}</text>`).join("");
+      const xTicks=[0,20,40,60,80,100].map(rate=>`<line x1="${x(rate)}" y1="${y1}" x2="${x(rate)}" y2="${y1+5}" stroke="#9eaeaa"/><text class="axis-text" x="${x(rate)}" y="${y1+21}" text-anchor="middle">${rate}%</text>`).join("");
+      const poly=key=>values.map(v=>`${x(v.rate)},${y(v[key])}`).join(" ");
+      const dots=values.filter(v=>v.rate%10===0).map(v=>`<circle cx="${x(v.rate)}" cy="${y(v.mRemain)}" r="2.5" fill="#147a73"/><circle cx="${x(v.rate)}" cy="${y(v.sRemain)}" r="2.5" fill="#ee7a43"/>`).join("");
+      svg.innerHTML=`<text class="axis-title" x="${x0}" y="12">전환투자 여력 (조원)</text>${grid}<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="#81918d"/><line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#81918d"/><text class="risk-label" x="${x1-3}" y="${y(0)-7}" text-anchor="end">0조 미만: 추가 자금 필요</text>${xTicks}<polyline points="${poly("mRemain")}" fill="none" stroke="#147a73" stroke-width="3"/><polyline points="${poly("sRemain")}" fill="none" stroke="#ee7a43" stroke-width="3"/>${dots}<g class="current-point" data-actor="M" tabindex="0" role="button" aria-label="대기업 현재 선택의 예산 구성 보기" aria-describedby="budgetTooltip"><circle class="point-hit" cx="${x(currentFree*100)}" cy="${y(current.mRemain)}" r="15"/><circle cx="${x(currentFree*100)}" cy="${y(current.mRemain)}" r="7" fill="#147a73" stroke="#fff"/></g><g class="current-point" data-actor="S" tabindex="0" role="button" aria-label="협력사 현재 선택의 예산 구성 보기" aria-describedby="budgetTooltip"><circle class="point-hit" cx="${x(currentFree*100)}" cy="${y(current.sRemain)}" r="15"/><circle cx="${x(currentFree*100)}" cy="${y(current.sRemain)}" r="7" fill="#ee7a43" stroke="#fff"/></g><text class="axis-title" x="${(x0+x1)/2}" y="288" text-anchor="middle">무상할당률</text>`;
+      svg.querySelectorAll(".current-point").forEach(point=>{
+        const show=()=>showBudgetTooltip(point,current,currentFree);
+        point.addEventListener("pointerenter",show);
+        point.addEventListener("pointerleave",queueHideTooltip);
+        point.addEventListener("focus",show);
+        point.addEventListener("blur",queueHideTooltip);
+        point.addEventListener("click",e=>{e.stopPropagation();show()});
+        point.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show()}});
+      });
+      document.querySelector("#chartTitle").textContent=selected+" 경로의 무상할당률–전환투자여력";
+    }
+    function allowanceSegments(baseline,em,free){
+      return [Math.min(em,free),Math.max(0,em-free),Math.max(0,free-em),Math.max(0,baseline-Math.max(em,free))];
+    }
+    function drawAllowances(m){
+      const bottom=286,scale=3.6,barWidth=78;
+      const colors=["#365b92","#c64c48","#21816a","none"];
+      const labels=["무상할당 사용","부족 · 구매 필요","잉여 배출권","기준 배출량까지의 빈 구간"];
+      const grid=[0,10,20,30,40,50,60,70].map(v=>`<line x1="24" y1="${bottom-v*scale}" x2="646" y2="${bottom-v*scale}" stroke="#e1e7e2"/><text x="14" y="${bottom-v*scale+4}" text-anchor="end" fill="#657579" font-size="12">${v}</text>`).join("");
+      const bracket=(x,top,end,side,label,value,color,textY)=>{
+        const outward=side==="left"?-6:6,tx=x+outward+(side==="left"?-7:7),anchor=side==="left"?"end":"start";
+        const center=(top+end)/2,ty=textY??center;
+        return `<g><title>${label}: ${value.toFixed(1)}백만 톤</title><path d="M ${x} ${top} h ${outward} V ${end} h ${-outward}" fill="none" stroke="${color}" stroke-width="1.5"/>${Math.abs(ty-center)>2?`<path d="M ${x+outward} ${center} L ${tx} ${ty}" fill="none" stroke="${color}" stroke-width=".8"/>`:""}<text x="${tx}" y="${ty-3}" text-anchor="${anchor}" fill="${color}" font-size="12"><tspan x="${tx}">${label}</tspan><tspan x="${tx}" dy="17" font-weight="750" font-size="14">${value.toFixed(1)}</tspan></text></g>`;
+      };
+      const bars=[{name:"대기업",base:70,em:m.mDomesticEm,free:m.mFree,abate:m.mAbate,moved:m.moved,x:133},{name:"협력사",base:30,em:m.sEm,free:m.sFree,abate:m.sAbate,moved:0,x:448}].map(a=>{
+        const segments=allowanceSegments(a.base,a.em,a.free);let cumulative=0;
+        const blocks=segments.map((value,i)=>{
+          const height=value*scale,y=bottom-(cumulative+value)*scale;cumulative+=value;
+          if(value<1e-9)return "";
+          return `<g><title>${a.name} ${labels[i]}: ${value.toFixed(1)}백만 톤</title><rect x="${a.x}" y="${y}" width="${barWidth}" height="${height}" fill="${colors[i]}"${i===3?' stroke="#111" stroke-width="1"':""}/>${i!==3&&height>=18?`<text x="${a.x+barWidth/2}" y="${y+height/2+4}" text-anchor="middle" fill="${i===3?'#392c52':'#fff'}" font-size="13" font-weight="750">${value.toFixed(1)}</text>`:""}</g>`;
+        }).join("");
+        const top=bottom-a.base*scale,emTop=bottom-a.em*scale,abateEnd=top+a.abate*scale;
+        const rights=[{top,end:abateEnd,label:"실제 감축량",value:a.abate,color:"#645279"}];
+        if(a.moved>1e-9)rights.push({top:abateEnd,end:emTop,label:"해외 이전량",value:a.moved,color:"#687a78"});
+        rights.push({top:emTop,end:bottom,label:"국내 배출량",value:a.em,color:"#365b92"});
+        // Keep labels apart even when a segment is tiny; the leader points to its exact extent.
+        let last=top-24;
+        rights.forEach(b=>{b.textY=Math.max(top+12,last+35,Math.min(bottom-14,(b.top+b.end)/2));last=b.textY;});
+        for(let i=rights.length-1;i>=0;i--)rights[i].textY=Math.min(rights[i].textY,i===rights.length-1?bottom-14:rights[i+1].textY-35);
+        const brackets=bracket(a.x-8,bottom-a.free*scale,bottom,"left","초기 무상할당량",a.free,"#365b92",Math.min(bottom-14,bottom-a.free*scale/2))+rights.map(b=>bracket(a.x+barWidth+8,b.top,b.end,"right",b.label,b.value,b.color,b.textY)).join("");
+        return `<g aria-label="${a.name}, 감축 전 ${a.base}, 실제 감축 ${a.abate.toFixed(1)}, 국내 배출 ${a.em.toFixed(1)}, 초기 무상할당 ${a.free.toFixed(1)}백만 톤"><text x="${a.x+barWidth/2}" y="${top-11}" text-anchor="middle" fill="#42585a" font-size="13" font-weight="750">기준 ${a.base}</text>${blocks}${brackets}<text x="${a.x+barWidth/2}" y="313" text-anchor="middle" fill="#10262b" font-size="16" font-weight="750">${a.name}</text></g>`;
+      }).join("");
+      document.querySelector("#allowanceBars").innerHTML=`<svg class="allowance-svg" viewBox="0 0 660 331" role="img" aria-label="배출권 시장 요약. 감축 전 대기업 70, 협력사 30백만 톤. 왼쪽 괄호는 초기 무상할당량, 오른쪽 괄호는 실제 감축량과 국내 배출량이며 해외 이전량은 별도 표시합니다.">${grid}${bars}</svg>`;
+    }
+    function render(){
+      hideBudgetTooltip();
+      const d=pathData[selected], free=+document.querySelector("#free").value/100;
+      const m=model(d,free);
+      const {reduction,price,mAbate,sAbate,mRemain,sRemain,pressure,risk,revenue,grant,moved,global,mBudget,sBudget,mCost,sCost}=m;
+      document.querySelector("#mBudgetOut").value=won(mBudget); document.querySelector("#sBudgetOut").value=won(sBudget);
+      document.querySelector("#mCostOut").value=mCost.toFixed(2); document.querySelector("#sCostOut").value=sCost.toFixed(2);
+      document.querySelector("#choice").textContent=selected+" · "+d.name+" / "+Math.round(free*100)+"% 무상";
+      document.querySelector("#capline").textContent="총량 "+d.cap+"백만 tCO₂e";
+      document.querySelector("#priceTop").textContent="5만 원/톤";
+      document.querySelector("#revenueTop").textContent=won(revenue);
+      document.querySelector("#supportTop").textContent="협력사 전환기금: "+won(grant);
+      drawAllowances(m);
+      const seller=m.sSold>1e-9?"협력사":m.mSold>1e-9?"대기업":null;
+      const buyer=seller==="협력사"?"대기업":"협력사";
+      document.querySelector("#tradeVolume").textContent=m.traded.toFixed(1);
+      document.querySelector("#tradeMoney").textContent=(m.mSale+m.sSale).toFixed(2);
+      document.querySelector("#allowanceDirection").textContent=seller?seller+" → "+buyer:"거래 없음";
+      document.querySelector("#moneyDirection").textContent=seller?buyer+" → "+seller:"이동 없음";
+      document.querySelector("#grantAmount").textContent=m.grant.toFixed(2);
+      document.querySelector("#budgetHint").textContent=selected+" 기본 예산: 대기업 "+d.mBudget.toFixed(1)+"조 · 협력사 "+d.sBudget.toFixed(1)+"조 · 경로별 조정값 유지";
+      document.querySelector("#mAbate").textContent=mAbate.toFixed(1); document.querySelector("#sAbate").textContent=sAbate.toFixed(1);
+      document.querySelector("#reduction").textContent=(100-d.cap).toFixed(0)+"%";
+      document.querySelector("#mCapacity").textContent=won(mRemain); document.querySelector("#sCapacity").textContent=won(sRemain);
+      document.querySelector("#mCapacity").classList.toggle("negative",mRemain<0); document.querySelector("#sCapacity").classList.toggle("negative",sRemain<0);
+      document.querySelector("#mBar").style.width=Math.min(100,Math.max(0,mRemain)/mBudget*100)+"%"; document.querySelector("#sBar").style.width=Math.min(100,Math.max(0,sRemain)/sBudget*100)+"%";
+      const shortageNames=[mRemain<0?"대기업":"",sRemain<0?"협력사":""].filter(Boolean);
+      const tightNames=[mRemain/mBudget<.20?"대기업":"",sRemain/sBudget<.20?"협력사":""].filter(Boolean);
+      const title=risk==="deficit"?shortageNames.join("·")+" 자금 부족":risk==="tight"?tightNames.join("·")+" 예산 여유 적음":"두 주체 모두 예산 여유 있음";
+      document.body.dataset.funding=risk;
+      document.querySelector("#status").textContent=risk==="deficit"?"추가 자금 필요":risk==="tight"?"남은 예산 20% 미만":"예산 내 전환 가능";
+      document.querySelector("#risk").querySelector("b").textContent=title;
+      document.querySelector("#riskIcon").textContent=risk==="ready"?"✓":"!";
+      const balance=(name,remain)=>name+" "+won(Math.abs(remain))+(remain<0?" 부족":" 남음");
+      document.querySelector("#riskText").textContent=balance("대기업",mRemain)+" · "+balance("협력사",sRemain);
+      document.querySelector("#globalText").textContent=relocate?"해외 이전 시 추가 배출 +"+global.toFixed(1)+"백만 tCO₂e":"해외 이전 없음 · 추가 배출 0";
+      document.querySelector("#freeOut").value=Math.round(free*100)+"%";
+      document.querySelector("#fundOut").value=document.querySelector("#fund").value+"%";
+      document.querySelector("#budgetTotal").textContent=(mBudget+sBudget).toFixed(1);
+      document.querySelector("#budgetPie").style.background=`conic-gradient(var(--teal) 0 ${mBudget/(mBudget+sBudget)*100}%,var(--orange) 0 100%)`;
+      document.querySelector("#budgetPie").setAttribute("aria-label",`연간 투자예산 대기업 ${mBudget.toFixed(1)}조 원, 협력사 ${sBudget.toFixed(1)}조 원`);
+      document.querySelector("#mCostBar").style.width=mCost/1.00*100+"%";
+      document.querySelector("#sCostBar").style.width=sCost/1.00*100+"%";
+      drawChart(d,free,m);
+    }
+    document.querySelectorAll(".path").forEach(el=>el.addEventListener("click",()=>{
+      budgetByPath[selected]={mBudget:inputs().mBudget,sBudget:inputs().sBudget};
+      selected=el.dataset.path;
+      Object.entries(budgetByPath[selected]).forEach(([id,value])=>document.querySelector("#"+id).value=value);
+      document.querySelectorAll(".path").forEach(x=>x.classList.toggle("active",x===el));render();
+    }));
+    document.querySelector("#free").addEventListener("input",e=>{document.querySelector("#freeOut").value=e.target.value+"%";render()});
+    ["mBudget","sBudget","mCost","sCost"].forEach(id=>document.querySelector("#"+id).addEventListener("input",render));
+    document.querySelector("#fund").addEventListener("input",render);
+    document.querySelector("#relocate").addEventListener("click",e=>{relocate=!relocate;e.currentTarget.classList.toggle("on",relocate);e.currentTarget.setAttribute("aria-pressed",relocate);render()});
+    function resetSimulation(announce=false){
+      selected="A";relocate=false;
+      Object.entries(pathData).forEach(([key,d])=>budgetByPath[key]={mBudget:d.mBudget,sBudget:d.sBudget});
+      Object.entries(defaults).forEach(([id,value])=>document.querySelector("#"+id).value=value);
+      document.querySelectorAll(".path").forEach(el=>el.classList.toggle("active",el.dataset.path==="A"));
+      const toggle=document.querySelector("#relocate");toggle.classList.remove("on");toggle.setAttribute("aria-pressed","false");
+      render();
+      if(announce)document.querySelector("#resetStatus").textContent="초기 설정으로 복원했습니다.";
+    }
+    document.querySelector("#reset").addEventListener("click",()=>resetSimulation(true));
+    const brief=document.querySelector("#brief");
+    document.querySelector("#openBrief").addEventListener("click",()=>brief.showModal());
+    document.querySelector("#closeBrief").addEventListener("click",()=>brief.close());
+    brief.addEventListener("click",e=>{if(e.target===brief){const r=brief.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)brief.close();}});
+    const tooltip=document.querySelector("#budgetTooltip");
+    tooltip.addEventListener("pointerenter",()=>clearTimeout(tooltipTimer));
+    tooltip.addEventListener("pointerleave",queueHideTooltip);
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")hideBudgetTooltip()});
+    document.addEventListener("click",e=>{if(!tooltip.contains(e.target)&&!e.target.closest(".current-point"))hideBudgetTooltip()});
+    window.addEventListener("resize",hideBudgetTooltip);
+    window.addEventListener("scroll",hideBudgetTooltip,true);
+    // On a fresh document load, prefer the current model defaults to restored form values.
+    window.addEventListener("pageshow",event=>{if(!event.persisted)resetSimulation()});
+    resetSimulation();
+</script></body></html>
